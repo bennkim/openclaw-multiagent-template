@@ -1,0 +1,312 @@
+{
+  "auth": {
+    "profiles": {
+      "anthropic:default": {
+        "provider": "anthropic",
+        "mode": "token"
+      }
+    }
+  },
+  "agents": {
+    "list": [
+      {
+        "id": "main",
+        "default": true,
+        "name": "Ultron",
+        "workspace": "/path/to/your/workspace",
+        "model": {
+          "primary": "anthropic/claude-opus-4-6",
+          "fallbacks": ["anthropic/claude-opus-4-6"]
+        },
+        "identity": {
+          "name": "Ultron",
+          "emoji": "🤖"
+        },
+        "runtime": {
+          "type": "acp",
+          "acp": {
+            "agent": "claude",
+            "backend": "acpx",
+            "mode": "persistent",
+            "cwd": "/path/to/your/workspace"
+          }
+        }
+      },
+      {
+        "id": "cto",
+        "name": "Ultron CTO",
+        "workspace": "/path/to/your/workspace-cto",
+        "model": {
+          "primary": "anthropic/claude-opus-4-6",
+          "fallbacks": ["anthropic/claude-opus-4-6"]
+        },
+        "identity": {
+          "name": "Ultron CTO",
+          "emoji": "💻"
+        },
+        "runtime": {
+          "type": "acp",
+          "acp": {
+            "agent": "claude",
+            "backend": "acpx",
+            "mode": "persistent",
+            "cwd": "/path/to/your/workspace-cto"
+          }
+        }
+      },
+      {
+        "id": "cmo",
+        "name": "Ultron CMO",
+        "workspace": "/path/to/your/workspace-cmo",
+        "model": {
+          "primary": "anthropic/claude-opus-4-6",
+          "fallbacks": ["anthropic/claude-opus-4-6"]
+        },
+        "identity": {
+          "name": "Ultron CMO",
+          "emoji": "🎯"
+        },
+        "runtime": {
+          "type": "acp",
+          "acp": {
+            "agent": "claude",
+            "backend": "acpx",
+            "mode": "persistent",
+            "cwd": "/path/to/your/workspace-cmo"
+          }
+        }
+      }
+    ]
+  },
+  "tools": {
+    "agentToAgent": {
+      "enabled": true,
+      "allow": ["main", "cmo", "cto"]
+    },
+    "exec": {
+      "security": "full"
+    },
+    "profile": "coding"
+  },
+  "bindings": [
+    {
+      "type": "acp",
+      "agentId": "main",
+      "match": {
+        "channel": "discord",
+        "accountId": "default",
+        "peer": { "kind": "channel", "id": "YOUR_CEO_CHANNEL_ID" }
+      },
+      "acp": { "mode": "persistent", "label": "ceo-channel-acp" }
+    },
+    {
+      "type": "acp",
+      "agentId": "main",
+      "match": {
+        "channel": "discord",
+        "accountId": "default",
+        "peer": { "kind": "channel", "id": "YOUR_CMO_CHANNEL_ID" }
+      },
+      "acp": { "mode": "persistent", "label": "ceo-in-cmo-acp" }
+    },
+    {
+      "type": "acp",
+      "agentId": "main",
+      "match": {
+        "channel": "discord",
+        "accountId": "default",
+        "peer": { "kind": "channel", "id": "YOUR_CTO_CHANNEL_ID" }
+      },
+      "acp": { "mode": "persistent", "label": "ceo-in-cto-acp" }
+    },
+    {
+      "type": "acp",
+      "agentId": "main",
+      "match": {
+        "channel": "discord",
+        "accountId": "default",
+        "peer": { "kind": "channel", "id": "YOUR_ROUNDTABLE_CHANNEL_ID" }
+      },
+      "acp": { "mode": "persistent", "label": "ceo-roundtable-acp" }
+    },
+    {
+      "type": "acp",
+      "agentId": "main",
+      "match": {
+        "channel": "discord",
+        "accountId": "default",
+        "peer": { "kind": "channel", "id": "YOUR_GENERAL_CHANNEL_ID" }
+      },
+      "acp": { "mode": "persistent", "label": "ceo-general-acp" }
+    },
+    {
+      "type": "acp",
+      "agentId": "cto",
+      "match": {
+        "channel": "discord",
+        "accountId": "cto",
+        "peer": { "kind": "channel", "id": "YOUR_CTO_CHANNEL_ID" }
+      },
+      "acp": { "mode": "persistent", "label": "cto-channel-acp" }
+    },
+    {
+      "type": "acp",
+      "agentId": "cto",
+      "match": {
+        "channel": "discord",
+        "accountId": "cto",
+        "peer": { "kind": "channel", "id": "YOUR_CMO_CHANNEL_ID" }
+      },
+      "acp": { "mode": "persistent", "label": "cto-in-cmo-acp" }
+    },
+    {
+      "type": "acp",
+      "agentId": "cto",
+      "match": {
+        "channel": "discord",
+        "accountId": "cto",
+        "peer": { "kind": "channel", "id": "YOUR_ROUNDTABLE_CHANNEL_ID" }
+      },
+      "acp": { "mode": "persistent", "label": "cto-roundtable-acp" }
+    },
+    {
+      "type": "acp",
+      "agentId": "cmo",
+      "match": {
+        "channel": "discord",
+        "accountId": "cmo",
+        "peer": { "kind": "channel", "id": "YOUR_CMO_CHANNEL_ID" }
+      },
+      "acp": { "mode": "persistent", "label": "cmo-channel-acp" }
+    },
+    {
+      "type": "acp",
+      "agentId": "cmo",
+      "match": {
+        "channel": "discord",
+        "accountId": "cmo",
+        "peer": { "kind": "channel", "id": "YOUR_CTO_CHANNEL_ID" }
+      },
+      "acp": { "mode": "persistent", "label": "cmo-in-cto-acp" }
+    },
+    {
+      "type": "acp",
+      "agentId": "cmo",
+      "match": {
+        "channel": "discord",
+        "accountId": "cmo",
+        "peer": { "kind": "channel", "id": "YOUR_ROUNDTABLE_CHANNEL_ID" }
+      },
+      "acp": { "mode": "persistent", "label": "cmo-roundtable-acp" }
+    }
+  ],
+  "messages": {
+    "queue": {
+      "debounceMs": 5000
+    }
+  },
+  "channels": {
+    "discord": {
+      "enabled": true,
+      "token": "YOUR_DEFAULT_BOT_TOKEN",
+      "groupPolicy": "allowlist",
+      "streaming": "off",
+      "threadBindings": {
+        "spawnAcpSessions": false,
+        "enabled": true
+      },
+      "allowFrom": [
+        "YOUR_OWNER_USER_ID",
+        "YOUR_CTO_BOT_USER_ID",
+        "YOUR_CMO_BOT_USER_ID"
+      ],
+      "guilds": {
+        "*": {
+          "channels": {
+            "YOUR_GENERAL_CHANNEL_ID": { "requireMention": true, "enabled": true },
+            "YOUR_CEO_CHANNEL_ID":     { "requireMention": true, "enabled": true },
+            "YOUR_CMO_CHANNEL_ID":     { "requireMention": true, "enabled": true },
+            "YOUR_CTO_CHANNEL_ID":     { "requireMention": true, "enabled": true },
+            "YOUR_ROUNDTABLE_CHANNEL_ID": { "requireMention": true, "enabled": true }
+          }
+        }
+      },
+      "accounts": {
+        "default": {
+          "allowBots": true,
+          "groupPolicy": "allowlist",
+          "streaming": "off",
+          "threadBindings": { "spawnAcpSessions": false }
+        },
+        "cto": {
+          "token": "YOUR_CTO_BOT_TOKEN",
+          "allowBots": true,
+          "groupPolicy": "allowlist",
+          "streaming": "off",
+          "threadBindings": { "spawnAcpSessions": false },
+          "allowFrom": [
+            "YOUR_OWNER_USER_ID",
+            "YOUR_CEO_BOT_USER_ID",
+            "YOUR_CMO_BOT_USER_ID"
+          ],
+          "guilds": {
+            "YOUR_GUILD_ID": {
+              "channels": {
+                "YOUR_CTO_CHANNEL_ID":     { "requireMention": true, "enabled": true },
+                "YOUR_CMO_CHANNEL_ID":     { "requireMention": true, "enabled": true },
+                "YOUR_ROUNDTABLE_CHANNEL_ID": { "requireMention": true, "enabled": true }
+              }
+            }
+          }
+        },
+        "cmo": {
+          "token": "YOUR_CMO_BOT_TOKEN",
+          "allowBots": true,
+          "groupPolicy": "allowlist",
+          "streaming": "off",
+          "threadBindings": { "spawnAcpSessions": false },
+          "allowFrom": [
+            "YOUR_OWNER_USER_ID",
+            "YOUR_CEO_BOT_USER_ID",
+            "YOUR_CTO_BOT_USER_ID"
+          ],
+          "guilds": {
+            "YOUR_GUILD_ID": {
+              "channels": {
+                "YOUR_CMO_CHANNEL_ID":     { "requireMention": true, "enabled": true },
+                "YOUR_CTO_CHANNEL_ID":     { "requireMention": true, "enabled": true },
+                "YOUR_ROUNDTABLE_CHANNEL_ID": { "requireMention": true, "enabled": true }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "YOUR_GATEWAY_AUTH_TOKEN"
+    }
+  },
+  "acp": {
+    "enabled": true,
+    "backend": "acpx",
+    "defaultAgent": "claude",
+    "maxConcurrentSessions": 8,
+    "dispatch": { "enabled": true }
+  },
+  "plugins": {
+    "entries": {
+      "discord": { "enabled": true },
+      "anthropic": { "enabled": true },
+      "acpx": {
+        "config": { "permissionMode": "approve-all" },
+        "enabled": true
+      }
+    }
+  }
+}
